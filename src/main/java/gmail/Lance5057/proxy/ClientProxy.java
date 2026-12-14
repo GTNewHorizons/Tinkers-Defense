@@ -12,7 +12,6 @@ import gmail.Lance5057.models.Renderer_JewelersBench;
 import gmail.Lance5057.tileentities.TileEntity_ArmorAnvil;
 import gmail.Lance5057.tileentities.TileEntity_CrestMount;
 import gmail.Lance5057.tileentities.TileEntity_JewelersBench;
-import tconstruct.client.FlexibleToolRenderer;
 
 public class ClientProxy extends CommonProxy {
 
@@ -20,7 +19,7 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void registerRenderers() {
-        FlexibleToolRenderer renderer = new FlexibleToolRenderer();
+        ShieldToolRenderer renderer = new ShieldToolRenderer();
         MinecraftForgeClient.registerItemRenderer(TinkersDefense.tool_roundShield, renderer);
         MinecraftForgeClient.registerItemRenderer(TinkersDefense.tool_heaterShield, renderer);
 
