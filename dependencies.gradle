@@ -1,7 +1,15 @@
+configurations {
+    // Dev runtime uses Battlegear2-for-Backhand
+    runtimeClasspath {
+        exclude group: 'com.github.GTNewHorizons', module: 'Battlegear2'
+    }
+}
+
 dependencies {
     api('com.github.GTNewHorizons:TinkersConstruct:1.14.14-GTNH:dev')
     api('com.github.GTNewHorizons:Battlegear2:1.4.3:dev') { transitive = false }
 
+    compileOnly('com.github.GTNewHorizons:Backhand:1.8.8:dev') { transitive = false }
     compileOnly('com.github.GTNewHorizons:Botania:1.13.6-GTNH:dev') { transitive = false }
     compileOnly('com.github.GTNewHorizons:BloodMagic:1.8.7:dev') { transitive = false }
     compileOnly('com.github.GTNewHorizons:BuildCraft:7.1.47:dev') { transitive = false }
@@ -11,4 +19,6 @@ dependencies {
     compileOnly('thaumcraft:Thaumcraft:1.7.10-4.2.3.5:dev')
     //compileOnly('zeldaswordskills:ZeldaSwordSkills:2.5.1:dev')
     compileOnly(rfg.deobf('curse.maven:zelda-sword-skills-220540:2384889'))
+
+    runtimeOnlyNonPublishable('com.github.GTNewHorizons:Battlegear2-for-Backhand:1.7.2-backhand:dev')
 }
