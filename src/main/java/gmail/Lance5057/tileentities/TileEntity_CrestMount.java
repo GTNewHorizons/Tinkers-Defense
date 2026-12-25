@@ -115,8 +115,9 @@ public class TileEntity_CrestMount extends TileEntity implements IInventory {
     }
 
     @Override
-    public boolean isUseableByPlayer(EntityPlayer p_70300_1_) {
-        return true;
+    public boolean isUseableByPlayer(EntityPlayer player) {
+        return player.worldObj == worldObj && player.getDistanceSq(xCoord + 0.5, yCoord + 0.5, zCoord + 0.5) <= 64
+                && worldObj.getTileEntity(xCoord, yCoord, zCoord) == this;
     }
 
     @Override

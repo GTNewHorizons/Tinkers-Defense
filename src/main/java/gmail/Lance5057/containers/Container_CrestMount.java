@@ -10,7 +10,11 @@ import gmail.Lance5057.tileentities.TileEntity_CrestMount;
 
 public class Container_CrestMount extends Container {
 
+    public final TileEntity_CrestMount crestMount;
+
     public Container_CrestMount(InventoryPlayer inventoryPlayer, TileEntity_CrestMount TileEntity_CrestMount) {
+        crestMount = TileEntity_CrestMount;
+
         addSlotToContainer(new Slot(TileEntity_CrestMount, 0, 62, 28));
         addSlotToContainer(new Slot(TileEntity_CrestMount, 1, 98, 28));
         addSlotToContainer(new Slot(TileEntity_CrestMount, 2, 80, 28));
@@ -29,8 +33,7 @@ public class Container_CrestMount extends Container {
 
     @Override
     public boolean canInteractWith(EntityPlayer player) {
-
-        return true;
+        return crestMount.isUseableByPlayer(player);
     }
 
     /**
