@@ -45,8 +45,7 @@ public class Gui_CrestMount extends GuiContainer {
                 if (inventory.flip[i - 1] == false) inventory.flip[i - 1] = true;
                 else inventory.flip[i - 1] = false;
 
-                TinkersDefense.INSTANCE.sendToServer(
-                        new Message_CrestMount(inventory.xCoord, inventory.yCoord, inventory.zCoord, inventory.flip));
+                TinkersDefense.INSTANCE.sendToServer(new Message_CrestMount(inventory.flip));
             }
         }
     }

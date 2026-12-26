@@ -42,8 +42,9 @@ public class CrestMount extends BlockContainer {
         if (tileEntity == null || player.isSneaking()) {
             return false;
         }
-        // code to open gui explained later
-        player.openGui(TinkersDefense.instance, TinkersDefense.GUI_ITEM_INV, player.worldObj, x, y, z);
+        if (!world.isRemote) {
+            player.openGui(TinkersDefense.instance, TinkersDefense.GUI_ITEM_INV, world, x, y, z);
+        }
         return true;
     }
 
@@ -86,7 +87,7 @@ public class CrestMount extends BlockContainer {
                 entityItem.motionY = rand.nextGaussian() * factor + 0.2F;
                 entityItem.motionZ = rand.nextGaussian() * factor;
                 world.spawnEntityInWorld(entityItem);
-                item.stackSize = 0;
+                inventory.setInventorySlotContents(i, null);
             }
         }
     }
